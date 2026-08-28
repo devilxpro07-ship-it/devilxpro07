@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Butter's Terminal</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/anime-avatar.css">
+</head>
+<body>
+    <!-- Binary Rain Background -->
+    <canvas id="binary-canvas"></canvas>
+
+    <div class="content">
+        <!-- Header with Avatar -->
+        <header>
+            <div class="avatar-container">
+                <div class="anime-avatar">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="avatar-glow"></div>
+            </div>
+            <h1>echo "Welcome, Visitor."</h1>
+            <p class="subtitle">// interests · exploits · riddles</p>
+            <nav>
+                <a href="index.html">home</a>
+                <a href="about.html">about</a>
+                <a href="puzzle/">puzzle room</a>
+                <a href="attacks/sql-injection.html">attack lab</a>
+            </nav>
+        </header>
+
+        <!-- Blog Posts Feed -->
+        <section class="blog-feed">
+            <h2>⌨️ recent transmissions</h2>
+            <article class="post-preview">
+                <h3><a href="blog/first-exploit.html">My First Binary Exploit</a></h3>
+                <time datetime="2026-08-28">2026-08-28</time>
+                <p>A walkthrough of a stack overflow that gave me a shell...</p>
+            </article>
+            <article class="post-preview">
+                <h3><a href="blog/reversing-binary.html">Reversing Malware with Ghidra</a></h3>
+                <time datetime="2026-08-25">2026-08-25</time>
+                <p>How I analyzed a sample and found the C2 callback...</p>
+            </article>
+            <!-- Add more as needed -->
+        </section>
+
+        <footer>
+            <span>0x4E 0x6F 0x74 0x68 0x69 0x6E 0x67 0x20 0x69 0x73 0x20 0x74 0x72 0x75 0x65</span>
+            <p>built with <span class="heart">♥</span> in a dark room</p>
+        </footer>
+    </div>
+
+    <script src="js/binaryRain.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
