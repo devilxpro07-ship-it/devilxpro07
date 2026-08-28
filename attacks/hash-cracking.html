@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> ... (similar structure) </head>
+<body>
+    <!-- Same layout as SQL lab, but content changed -->
+    <div class="attack-container">
+        <h3>🔓 Crack the Hash</h3>
+        <p>We found a SHA-1 hash: <code>5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8</code> (which is "password").</p>
+        <p>Enter the plaintext to crack it:</p>
+        <input type="text" id="hashInput" placeholder="Enter plaintext" />
+        <button id="crackBtn">Crack</button>
+        <div id="crackResult"></div>
+    </div>
+    <script>
+        document.getElementById('crackBtn').addEventListener('click', async function() {
+            const input = document.getElementById('hashInput').value.trim();
+            const targetHash = '5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8'; // SHA-1 of "password"
+            // Use SubtleCrypto for SHA-1 (deprecated but available)
+            const msgBuffer = new TextEncoder().encode(input);
+            const hashBuffer = await crypto.subtle.digest('SHA-1', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            if (hashHex === targetHash) {
+                document.getElementById('crackResult').innerHTML = '<span class="correct">✅ Success! The password is: password</span>';
+            } else {
+                document.getElementById('crackResult').innerHTML = '<span class="wrong">❌ Incorrect. Try again.</span>';
+            }
+        });
+    </script>
+</body>
+</html>

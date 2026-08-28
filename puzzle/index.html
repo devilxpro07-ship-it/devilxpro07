@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Room</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/puzzle.css">
+</head>
+<body>
+    <canvas id="binary-canvas"></canvas>
+    <div class="content puzzle-content">
+        <header>
+            <h2>⋆⫸ THE RIDDLE ROOM ⫷⋆</h2>
+            <p class="subtitle">// solve to uncover the truth</p>
+            <nav>
+                <a href="../index.html">home</a>
+                <a href="../about.html">about</a>
+                <a href="index.html">puzzle room</a>
+                <a href="../attacks/sql-injection.html">attack lab</a>
+            </nav>
+        </header>
+
+        <div class="puzzle-container">
+            <div id="challenge-info">
+                <span id="challenge-counter">1 / 5</span>
+                <div id="progress-bar"><span id="progress-fill" style="width:20%;"></span></div>
+            </div>
+            <div id="puzzle-area">
+                <p class="riddle" id="riddle-text">Loading riddle...</p>
+                <input type="text" id="answerInput" placeholder="Enter your guess..." />
+                <button id="submitBtn">⏎ Submit</button>
+                <div id="response"></div>
+            </div>
+        </div>
+        <footer>
+            <span>// truth is a matter of perspective</span>
+        </footer>
+    </div>
+    <script src="../js/binaryRain.js"></script>
+    <script src="puzzle.js"></script>
+</body>
+</html>
