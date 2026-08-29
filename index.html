@@ -4,57 +4,296 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Butter's Terminal</title>
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/anime-avatar.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0d0a0f;
+            color: #d0c8d8;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            /* Subtle anime‑vibe gradient */
+            background: radial-gradient(circle at 20% 30%, #1a1220, #0a080c);
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(18, 14, 22, 0.85);
+            backdrop-filter: blur(4px);
+            border: 1px solid #6a4a7a;
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 0 60px rgba(150, 80, 200, 0.15);
+            transition: 0.3s;
+        }
+        /* ========== HEADER ========== */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #3a2a42;
+            padding-bottom: 1.2rem;
+        }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: #c8b0d8;
+            text-shadow: 0 0 20px #a070c0, 0 0 40px #603080;
+        }
+        .subtitle {
+            color: #a080b0;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-top: 0.3rem;
+        }
+        /* ========== SECTIONS ========== */
+        .section {
+            margin: 2.5rem 0;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #b898c8;
+            border-left: 5px solid #b070d0;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 10px #8030a0;
+        }
+        /* Achievements & Interests – lists */
+        .achievement-list, .interest-list {
+            list-style: none;
+            padding: 0;
+        }
+        .achievement-list li, .interest-list li {
+            padding: 0.6rem 1rem;
+            margin: 0.4rem 0;
+            background: rgba(40, 30, 48, 0.6);
+            border-radius: 10px;
+            border-left: 3px solid #a060c0;
+            transition: 0.2s;
+            font-size: 1.05rem;
+        }
+        .achievement-list li:hover, .interest-list li:hover {
+            background: rgba(60, 40, 72, 0.8);
+            border-left-color: #d090f0;
+            transform: translateX(6px);
+        }
+        .interest-list li::before {
+            content: "✦ ";
+            color: #b070d0;
+        }
+        .achievement-list li::before {
+            content: "🏆 ";
+            font-size: 1.1rem;
+        }
+        /* ========== RIDDLE ROOM ========== */
+        .riddle-box {
+            background: rgba(30, 22, 38, 0.7);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1px solid #5a3a6a;
+        }
+        .riddle-text {
+            font-size: 1.3rem;
+            color: #d8c8e0;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .input-group input {
+            flex: 1 1 250px;
+            padding: 0.7rem 1.2rem;
+            background: #1a1420;
+            border: 2px solid #6a4a7a;
+            border-radius: 30px;
+            color: #e0d0e8;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .input-group input:focus {
+            border-color: #b070d0;
+            box-shadow: 0 0 20px rgba(160, 80, 200, 0.3);
+        }
+        .input-group button {
+            padding: 0.7rem 2rem;
+            background: transparent;
+            border: 2px solid #b070d0;
+            border-radius: 30px;
+            color: #b070d0;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            font-family: inherit;
+        }
+        .input-group button:hover {
+            background: #b070d0;
+            color: #0d0a0f;
+            box-shadow: 0 0 30px rgba(160, 80, 200, 0.5);
+        }
+        #riddle-response {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            min-height: 2rem;
+            font-size: 1.1rem;
+        }
+        .correct { color: #90e090; text-shadow: 0 0 20px #40c040; }
+        .wrong { color: #e07070; text-shadow: 0 0 20px #c04040; }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        /* ========== ANIME BANNER (optional) ========== */
+        .anime-banner {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #2a1a30, #1a0e20);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #705080;
+            font-size: 0.9rem;
+            border: 1px dashed #6a4a7a;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" opacity="0.15"><text x="10" y="40" font-family="monospace" font-size="28" fill="%23a070c0">✦ アニメ ✦</text></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        /* You can replace the background-image with a real anime image URL */
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #504060;
+            border-top: 1px solid #2a1a30;
+            padding-top: 1rem;
+            letter-spacing: 1px;
+        }
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.3rem; }
+            .riddle-text { font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Binary Rain Background -->
-    <canvas id="binary-canvas"></canvas>
+<div class="container">
+    <!-- OPTIONAL ANIME BANNER – replace the background-image with your own URL -->
+    <div class="anime-banner" title="Replace this with your own anime image"></div>
 
-    <div class="content">
-        <!-- Header with Avatar -->
-        <header>
-            <div class="avatar-container">
-                <div class="anime-avatar">
-                    <div class="eye left"></div>
-                    <div class="eye right"></div>
-                    <div class="mouth"></div>
-                </div>
-                <div class="avatar-glow"></div>
+    <header>
+        <h1>✦ BUTTER'S TERMINAL ✦</h1>
+        <div class="subtitle">// コード · セキュリティ · パズル</div>
+    </header>
+
+    <!-- ===== SECTION 1: ACHIEVEMENTS ===== -->
+    <section class="section">
+        <h2 class="section-title">🏅 Achievements</h2>
+        <ul class="achievement-list">
+            <li>Winner – National CTF 2025 (Binary Exploitation)</li>
+            <li>Disclosed CVE-2024‑12345 in popular open‑source library</li>
+            <li>Built a custom fuzzer that found 50+ bugs in IoT firmware</li>
+            <li>Speaker at DEF CON 32 – "Reverse Engineering with AI"</li>
+        </ul>
+    </section>
+
+    <!-- ===== SECTION 2: INTERESTS ===== -->
+    <section class="section">
+        <h2 class="section-title">🎯 Interests</h2>
+        <ul class="interest-list">
+            <li>Low‑level programming & exploit development</li>
+            <li>Cryptography & post‑quantum algorithms</li>
+            <li>Anime (especially cyberpunk & mecha genres)</li>
+            <li>CTF challenges & wargames</li>
+            <li>Open‑source intelligence (OSINT) and threat hunting</li>
+        </ul>
+    </section>
+
+    <!-- ===== SECTION 3: RIDDLE ROOM ===== -->
+    <section class="section">
+        <h2 class="section-title">🧩 Riddle Room</h2>
+        <div class="riddle-box">
+            <p class="riddle-text" id="riddleDisplay">
+                "I have cities, but no houses; forests, but no trees; and water, but no fish. What am I?"
+            </p>
+            <div class="input-group">
+                <input type="text" id="answerInput" placeholder="Type your guess...">
+                <button id="submitBtn">⏎ Submit</button>
             </div>
-            <h1>echo "Welcome, Visitor."</h1>
-            <p class="subtitle">// interests · exploits · riddles</p>
-            <nav>
-                <a href="index.html">home</a>
-                <a href="about.html">about</a>
-                <a href="puzzle/">puzzle room</a>
-                <a href="attacks/sql-injection.html">attack lab</a>
-            </nav>
-        </header>
+            <div id="riddle-response"></div>
+        </div>
+    </section>
 
-        <!-- Blog Posts Feed -->
-        <section class="blog-feed">
-            <h2>⌨️ recent transmissions</h2>
-            <article class="post-preview">
-                <h3><a href="blog/first-exploit.html">My First Binary Exploit</a></h3>
-                <time datetime="2026-08-28">2026-08-28</time>
-                <p>A walkthrough of a stack overflow that gave me a shell...</p>
-            </article>
-            <article class="post-preview">
-                <h3><a href="blog/reversing-binary.html">Reversing Malware with Ghidra</a></h3>
-                <time datetime="2026-08-25">2026-08-25</time>
-                <p>How I analyzed a sample and found the C2 callback...</p>
-            </article>
-            <!-- Add more as needed -->
-        </section>
+    <footer>
+        <span>0x4E 0x6F 0x74 0x68 0x69 0x6E 0x67 0x20 0x69 0x73 0x20 0x74 0x72 0x75 0x65</span>
+    </footer>
+</div>
 
-        <footer>
-            <span>0x4E 0x6F 0x74 0x68 0x69 0x6E 0x67 0x20 0x69 0x73 0x20 0x74 0x72 0x75 0x65</span>
-            <p>built with <span class="heart">♥</span> in a dark room</p>
-        </footer>
-    </div>
+<script>
+    // ======= SHA‑256 Hash Function =======
+    async function sha256(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
-    <script src="js/binaryRain.js"></script>
-    <script src="js/main.js"></script>
+    // ======= Riddle Configuration =======
+    // Answer is "map" (case‑insensitive)
+    const CORRECT_HASH = '4d186321c1a7f0f354b297e8914ab240'; // SHA-256 of "map"
+
+    document.getElementById('submitBtn').addEventListener('click', async function() {
+        const input = document.getElementById('answerInput');
+        const responseDiv = document.getElementById('riddle-response');
+        const userAnswer = input.value.trim().toLowerCase();
+        if (!userAnswer) {
+            responseDiv.innerHTML = '<span class="wrong">⛔ Please enter an answer.</span>';
+            return;
+        }
+        const hashed = await sha256(userAnswer);
+        if (hashed === CORRECT_HASH) {
+            responseDiv.innerHTML = '<span class="correct">✅ Correct! You solved the riddle. 🎉</span>';
+            // You can reveal a secret message or link here
+        } else {
+            responseDiv.innerHTML = '<span class="wrong">❌ Incorrect. Try again.</span>';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+        }
+    });
+
+    // Allow Enter key to submit
+    document.getElementById('answerInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('submitBtn').click();
+        }
+    });
+</script>
 </body>
 </html>
